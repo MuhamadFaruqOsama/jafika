@@ -1,5 +1,6 @@
 import { randomUUID } from "crypto"
 import { extname } from "path"
+import { revalidatePath } from "next/cache"
 import { NextResponse } from "next/server"
 import { createClient } from "@/lib/server"
 import { uploadQuestionMaterial, uploadQuestionThumbnail } from "@/lib/supabase/storage"
@@ -144,6 +145,9 @@ export async function POST(request: Request) {
     if (createQuestionError || !createdQuestion) {
       return jsonError(createQuestionError?.message ?? "Gagal menyimpan soal.", 500)
     }
+
+    revalidatePath("/studio")
+    revalidatePath("/studio/soal")
 
     return NextResponse.json(
       {

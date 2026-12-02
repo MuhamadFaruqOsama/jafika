@@ -2,7 +2,7 @@ import { AdminHeader } from "../../components/ui/Admin/AdminHeader";
 import { ParticipantRealtimeTable } from "../../components/ui/Admin/ParticipantRealtimeTable";
 import { LastQuestionCardAdmin } from "../../components/ui/Admin/LastQuestionCardAdmin";
 import { TotalQuestionCardAdmin } from "../../components/ui/Admin/TotalQuestionCardAdmin";
-import { createClient } from "@/lib/server";
+import { createClient, getAuthenticatedUser } from "@/lib/server";
 
 type QuestionRow = {
   id: number;
@@ -34,8 +34,10 @@ function formatDateLabel(value: string | null | undefined) {
 }
 
 export default async function Dashboard() {
-    const supabase = await createClient();
-    const { data: authData } = await supabase.auth.getUser();
+    const [supabase, { data: authData }] = await Promise.all([
+      createClient(),
+      getAuthenticatedUser(),
+    ]);
     const authUserId = authData.user?.id;
 
     const { data: questions } = authUserId
@@ -48,34 +50,36 @@ export default async function Dashboard() {
 
     const questionList: QuestionRow[] = questions ?? [];
     const questionIdList = questionList.map((question) => question.id);
-
-    const { data: participants } = questionIdList.length > 0
-      ? await supabase
-          .from("question_participant")
-          .select("id, question_id, name, start, finish")
-          .in("question_id", questionIdList)
-          .order("id", { ascending: false })
-          .limit(15)
-      : { data: [] as ParticipantRow[] };
-
-    const participantRows: ParticipantRow[] = participants ?? [];
     const questionTitleById = new Map(questionList.map((question) => [question.id, question.title]));
     const questionTitleLookup = Object.fromEntries(questionTitleById.entries());
     const latestQuestion = questionList[0];
 
-    const { count: totalWorkedCount } = questionIdList.length > 0
-      ? await supabase
-          .from("question_participant")
-          .select("id", { count: "exact", head: true })
-          .in("question_id", questionIdList)
-      : { count: 0 };
+    const [participantsResult, totalWorkedResult, latestWorkedResult] = await Promise.all([
+      questionIdList.length > 0
+        ? supabase
+            .from("question_participant")
+            .select("id, question_id, name, start, finish")
+            .in("question_id", questionIdList)
+            .order("id", { ascending: false })
+            .limit(15)
+        : Promise.resolve({ data: [] as ParticipantRow[] }),
+      questionIdList.length > 0
+        ? supabase
+            .from("question_participant")
+            .select("id", { count: "exact", head: true })
+            .in("question_id", questionIdList)
+        : Promise.resolve({ count: 0 }),
+      latestQuestion
+        ? supabase
+            .from("question_participant")
+            .select("id", { count: "exact", head: true })
+            .eq("question_id", latestQuestion.id)
+        : Promise.resolve({ count: 0 }),
+    ]);
 
-    const { count: latestQuestionWorkedCount } = latestQuestion
-      ? await supabase
-          .from("question_participant")
-          .select("id", { count: "exact", head: true })
-          .eq("question_id", latestQuestion.id)
-      : { count: 0 };
+    const participantRows: ParticipantRow[] = participantsResult.data ?? [];
+    const totalWorkedCount = totalWorkedResult.count;
+    const latestQuestionWorkedCount = latestWorkedResult.count;
 
     return (
         <>

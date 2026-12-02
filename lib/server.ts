@@ -1,1 +1,1 @@
-export { createClient } from "@/lib/supabase/server"
+export { createClient, getAuthenticatedUser } from "@/lib/supabase/server"

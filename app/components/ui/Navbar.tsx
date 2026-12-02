@@ -52,7 +52,8 @@ export function Navbar({
         src="/icon/logo.png"
         alt="JAFIKA"
         width={250}
-        height={250}  
+        height={250}
+        priority
         className="mt-28 w-50 md:mt-14 md:w-62.5"
       />
       <div className="absolute right-3 md:right-6">

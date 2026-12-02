@@ -1,6 +1,6 @@
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "../../components/ui/AppSidebar";
-import { createClient } from "@/lib/server";
+import { getAuthenticatedUser } from "@/lib/server";
 import { redirect } from "next/navigation";
 import Image from "next/image";
 
@@ -10,11 +10,10 @@ export default async function RootLayout({
 }: Readonly<{
     children: React.ReactNode;
 }>) {
-    const supabase = await createClient();
     const {
         data: { user },
         error,
-    } = await supabase.auth.getUser();
+    } = await getAuthenticatedUser();
 
     if (error || !user) {
         redirect("/login");

@@ -6,7 +6,6 @@ import { OBJECT_OPTIONS } from "@/app/features/jafika/lib/constants";
 import { useFpbGame } from "@/app/features/jafika/hooks/useFpbGame";
 import { DivisionStepCard } from "@/app/features/jafika/components/DivisionStepCard";
 import { FactorSelectionCard } from "@/app/features/jafika/components/FactorSelectionCard";
-import { LoaderOverlay } from "@/app/features/jafika/components/LoaderOverlay";
 import { Navbar } from "@/app/components/ui/Navbar";
 import { NumberInputList } from "@/app/features/jafika/components/NumberInputList";
 import { ObjectPickerModal } from "@/app/features/jafika/components/ObjectPickerModal";
@@ -77,7 +76,6 @@ export function JafikaPage({ shareConfig }: JafikaPageProps) {
   const is3dEnabled = isShareMode ? shareConfig?.assistant3dEnabled === true : game.isAssistant3dEnabled;
   const [selectedKpkMode, setSelectedKpkMode] = useState(false);
   const [selectedFpbMode, setSelectedFpbMode] = useState(false);
-  const [loading, setLoading] = useState(true);
   const [isThreeReady, setIsThreeReady] = useState(false);
   const [hasShownThreeReadyToast, setHasShownThreeReadyToast] = useState(false);
   const [showStartOverlay, setShowStartOverlay] = useState(false);
@@ -135,14 +133,6 @@ export function JafikaPage({ shareConfig }: JafikaPageProps) {
   }, []);
 
   useEffect(() => {
-    const timeout = setTimeout(() => {
-      setLoading(false);
-    }, 300);
-
-    return () => clearTimeout(timeout);
-  }, []);
-
-  useEffect(() => {
     if (!game.isFinished) {
       hasPlayedFinishVoiceRef.current = false;
       return;
@@ -192,14 +182,41 @@ export function JafikaPage({ shareConfig }: JafikaPageProps) {
     const audio = backsoundRef.current;
     if (!audio) return;
 
-    if (game.isBacksoundEnabled) {
-      void audio.play().catch(() => {
-        // Browser dapat memblokir autoplay sebelum interaksi user.
-      });
+    if (!game.isBacksoundEnabled) {
+      audio.pause();
       return;
     }
 
-    audio.pause();
+    let detachInteractionListeners: (() => void) | null = null;
+
+    const tryPlayBacksound = () => {
+      void audio.play().then(
+        () => {
+          detachInteractionListeners?.();
+          detachInteractionListeners = null;
+        },
+        () => {
+          // Browser memblokir autoplay sebelum interaksi user.
+        },
+      );
+    };
+
+    const handleUserInteraction = () => {
+      tryPlayBacksound();
+    };
+
+    detachInteractionListeners = () => {
+      window.removeEventListener("pointerdown", handleUserInteraction, true);
+      window.removeEventListener("keydown", handleUserInteraction, true);
+    };
+
+    window.addEventListener("pointerdown", handleUserInteraction, true);
+    window.addEventListener("keydown", handleUserInteraction, true);
+    tryPlayBacksound();
+
+    return () => {
+      detachInteractionListeners?.();
+    };
   }, [game.isBacksoundEnabled]);
 
   useEffect(() => {
@@ -587,20 +604,19 @@ export function JafikaPage({ shareConfig }: JafikaPageProps) {
 
   return (
     <main className="flex min-h-screen flex-col items-center bg-gray-100 dark:bg-[#121212]">
-      <LoaderOverlay visible={loading} />
-      <audio ref={backsoundRef} src="/audio/backsound.mp3" loop autoPlay hidden />
-      <audio ref={clickSoundRef} src="/audio/soundEffect/click.mp3" preload="auto" hidden />
+      <audio ref={backsoundRef} src="/audio/backsound.mp3" loop preload="none" hidden />
+      <audio ref={clickSoundRef} src="/audio/soundEffect/click.mp3" preload="metadata" hidden />
       <audio
         ref={distributionSoundRef}
         src="/audio/soundEffect/distribution.mp3"
-        preload="auto"
+        preload="none"
         hidden
       />
-      <audio ref={correctSoundRef} src="/audio/soundEffect/correct.mp3" preload="auto" hidden />
-      <audio ref={startSoundRef} src="/audio/speech/ayo-mulai.mp3" preload="auto" hidden />
-      <audio ref={magicSoundRef} src="/audio/soundEffect/magic.mp3" preload="auto" hidden />
-      <audio ref={invalidSoundRef} src="/audio/soundEffect/invalid.mp3" preload="auto" hidden />
-      <audio ref={finishVoiceRef} src="/audio/speech/tentuin-jawaban.mp3" preload="auto" hidden />
+      <audio ref={correctSoundRef} src="/audio/soundEffect/correct.mp3" preload="none" hidden />
+      <audio ref={startSoundRef} src="/audio/speech/ayo-mulai.mp3" preload="none" hidden />
+      <audio ref={magicSoundRef} src="/audio/soundEffect/magic.mp3" preload="none" hidden />
+      <audio ref={invalidSoundRef} src="/audio/soundEffect/invalid.mp3" preload="none" hidden />
+      <audio ref={finishVoiceRef} src="/audio/speech/tentuin-jawaban.mp3" preload="none" hidden />
 
       {showStartOverlay && (
         <div className="fixed inset-0 z-9999999 flex items-center justify-center bg-black/50">

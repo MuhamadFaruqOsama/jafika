@@ -27,6 +27,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={cn("font-sans", geist.variable)}>
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://cdn.hugeicons.com" crossOrigin="anonymous" />
         <link
           rel="stylesheet"
           href="https://cdn.hugeicons.com/font/hgi-stroke-rounded.css"

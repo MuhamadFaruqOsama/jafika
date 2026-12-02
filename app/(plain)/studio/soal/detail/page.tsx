@@ -5,7 +5,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getAppBaseUrl } from "@/lib/app-url";
-import { createClient } from "@/lib/server";
+import { createClient, getAuthenticatedUser } from "@/lib/server";
 import { MaterialDownload } from "@/app/components/ui/MaterialDownload";
 import { QuestionSecretPreview } from "./QuestionSecretPreview";
 
@@ -65,9 +65,11 @@ export default async function RootLayout({ searchParams }: DetailPageProps) {
       notFound()
     }
 
-    const supabase = await createClient()
-    const { data: authData } = await supabase.auth.getUser()
-    const authUserId = authData.user?.id
+    const [supabase, { data: authData }] = await Promise.all([
+      createClient(),
+      getAuthenticatedUser(),
+    ]);
+    const authUserId = authData.user?.id;
 
     if (!authUserId) {
       notFound()

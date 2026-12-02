@@ -35,7 +35,7 @@ export function LinkAppSidebar({ href, label, icon, type}: LinkAppSidebarProps) 
     return (
         <Link 
             href={href}
-            prefetch={false}
+            prefetch={href === "/logout" ? false : undefined}
             className={`${baseClass} ${isActive ? activeClass : variantClass}`}
         >
             {icon}

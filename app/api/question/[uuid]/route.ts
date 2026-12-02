@@ -1,4 +1,5 @@
 import { extname } from "path"
+import { revalidatePath } from "next/cache"
 import { NextResponse } from "next/server"
 import { createClient } from "@/lib/server"
 import { uploadQuestionMaterial, uploadQuestionThumbnail } from "@/lib/supabase/storage"
@@ -60,6 +61,11 @@ export async function DELETE(_: Request, context: RouteContext) {
     if (deleteError) {
       return jsonError(deleteError.message, 500)
     }
+
+    revalidatePath("/studio")
+    revalidatePath("/studio/soal")
+    revalidatePath("/studio/soal/detail")
+    revalidatePath(`/share/${normalizedUuid}`)
 
     return NextResponse.json({ message: "Soal berhasil dihapus." })
   } catch (error) {
@@ -211,6 +217,11 @@ export async function PATCH(request: Request, context: RouteContext) {
     if (updateError) {
       return jsonError(updateError.message, 500)
     }
+
+    revalidatePath("/studio")
+    revalidatePath("/studio/soal")
+    revalidatePath("/studio/soal/detail")
+    revalidatePath(`/share/${normalizedUuid}`)
 
     return NextResponse.json({ message: "Soal berhasil diperbarui." })
   } catch (error) {

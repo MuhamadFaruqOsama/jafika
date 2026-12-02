@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { useRouter } from "next-nprogress-bar"
 import {
   Dialog,
   DialogContent,
@@ -27,6 +28,7 @@ type CreateQuestionResponse = {
 }
 
 export function DialogAddQuestion() {
+    const router = useRouter()
     const [open, setOpen] = useState(false)
     const [isSubmitting, setIsSubmitting] = useState(false)
     const [title, setTitle] = useState("")
@@ -144,6 +146,7 @@ export function DialogAddQuestion() {
         toast.success(payload.message ?? "Soal berhasil dibuat.")
         resetForm()
         setOpen(false)
+        router.refresh()
       } catch {
         toast.error("Terjadi kendala jaringan. Coba lagi.")
       } finally {

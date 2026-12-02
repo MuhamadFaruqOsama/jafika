@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache"
 import { NextResponse } from "next/server"
 import { createAdminClient } from "@/lib/supabase/admin"
 
@@ -90,6 +91,9 @@ export async function POST(request: Request, context: RouteContext) {
     if (insertError || !participant) {
       return jsonError(insertError?.message ?? "Gagal mencatat peserta.", 500)
     }
+
+    revalidatePath("/studio")
+    revalidatePath("/studio/soal/detail")
 
     return NextResponse.json({
       message: "Peserta berhasil dicatat.",
@@ -240,6 +244,9 @@ export async function PATCH(request: Request, context: RouteContext) {
     if (updateError) {
       return jsonError(updateError.message, 500)
     }
+
+    revalidatePath("/studio")
+    revalidatePath("/studio/soal/detail")
 
     return NextResponse.json({
       message: "Peserta berhasil ditandai selesai.",

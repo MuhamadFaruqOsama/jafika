@@ -1,7 +1,7 @@
 import { AdminHeader } from "@/app/components/ui/Admin/AdminHeader";
 import { AdminQuestionCard } from "@/app/components/ui/Admin/AdminQuestionCard";
 import { DialogAddQuestion } from "@/app/components/ui/Admin/DialogAddQuestion";
-import { createClient } from "@/lib/server";
+import { createClient, getAuthenticatedUser } from "@/lib/server";
 
 type QuestionRow = {
   id: number;
@@ -36,8 +36,10 @@ function formatCreatedAtLabel(value: string) {
 }
 
 export default async function Soal() {
-    const supabase = await createClient();
-    const { data: authData } = await supabase.auth.getUser();
+    const [supabase, { data: authData }] = await Promise.all([
+      createClient(),
+      getAuthenticatedUser(),
+    ]);
     const authUserId = authData.user?.id;
 
     const { data: questions } = authUserId

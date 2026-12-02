@@ -192,12 +192,14 @@ function StellaModel({ onReady, animationTriggerTicks }: StellaModelProps) {
 export function JafikaThreeViewer({ onReady, animationTriggerTicks }: JafikaThreeViewerProps) {
   return (
     <div className="h-full w-full pointer-events-none">
-      <Canvas 
-        camera={{ 
-            position: [0, 0, 5], 
-            fov: 40, 
-            near: 0.01, 
-            far: 200 
+      <Canvas
+        dpr={[1, 1.5]}
+        gl={{ powerPreference: "high-performance" }}
+        camera={{
+            position: [0, 0, 5],
+            fov: 40,
+            near: 0.01,
+            far: 200
         }}>
         <ambientLight intensity={1.2} />
         <directionalLight position={[2, 3, 2]} intensity={1.4} />
