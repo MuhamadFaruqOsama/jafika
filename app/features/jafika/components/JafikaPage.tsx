@@ -629,6 +629,7 @@ export function JafikaPage({ shareConfig }: JafikaPageProps) {
       <Navbar
         onOpenSettings={() => game.setSettingsOpen(true)}
         hideAuthAction={isShareMode}
+        showHomeButton={isShareMode}
       />
 
       {game.hasStartedDistribution && !showStartOverlay && (

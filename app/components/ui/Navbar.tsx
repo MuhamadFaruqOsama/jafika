@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Button from "./Button";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { ArrowLeft03Icon, Login02Icon, Menu01Icon } from "@hugeicons/core-free-icons";
+import { ArrowLeft03Icon, Home07Icon, Login02Icon, Menu01Icon } from "@hugeicons/core-free-icons";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 
@@ -11,14 +11,22 @@ type NavbarProps = {
   onOpenSettings?: () => void;
   hideLoginButton?: boolean;
   hideAuthAction?: boolean;
+  showHomeButton?: boolean;
 };
 
-export function Navbar({ onOpenSettings, hideLoginButton, hideAuthAction = false }: NavbarProps) {
+export function Navbar({
+  onOpenSettings,
+  hideLoginButton,
+  hideAuthAction = false,
+  showHomeButton,
+}: NavbarProps) {
   const pathname = usePathname();
   const isAuthPage =
     pathname.startsWith("/login") ||
     pathname.startsWith("/register");
+  const isSharePage = pathname.startsWith("/share");
   const shouldHideLogin = hideLoginButton ?? isAuthPage;
+  const shouldShowHome = showHomeButton ?? isSharePage;
 
   return (
     <nav className="relative flex max-h-[10vh] w-full items-center justify-center bg-pink-500 border-b border-gray-200">
@@ -49,6 +57,12 @@ export function Navbar({ onOpenSettings, hideLoginButton, hideAuthAction = false
       />
       <div className="absolute right-3 md:right-6">
         <div className="flex justify-end gap-3">
+          {shouldShowHome && (
+            <Link className="main-button" href="/">
+              <HugeiconsIcon icon={Home07Icon} size={20} strokeWidth={3} />
+              <span className="hidden md:block">Beranda</span>
+            </Link>
+          )}
           {onOpenSettings && (
             <Button variant="main" onClick={onOpenSettings}>
               <HugeiconsIcon icon={Menu01Icon} size={20} strokeWidth={3} />
