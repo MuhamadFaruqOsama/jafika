@@ -36,7 +36,7 @@ export function ProfileDialog() {
           <DialogHeader className="px-6 py-4 border-b border-gray-200 dark:border-gray-800 shrink-0 bg-gray-50/80 dark:bg-[#121214]/80">
             <DialogTitle className="text-lg sm:text-xl font-bold text-gray-900 dark:text-gray-100 flex items-center gap-2">
               <i className="hgi hgi-stroke hgi-user text-pink-500" />
-              Profil Pembuat
+              Profil Pengembang
             </DialogTitle>
             <DialogDescription className="text-xs text-gray-500 dark:text-gray-400">
               Informasi dosen pembimbing dan pengembang media pembelajaran JAFIKA.

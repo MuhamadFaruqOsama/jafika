@@ -89,9 +89,9 @@ export function SettingsDrawer({
             id="drawer-label"
             className="inline-flex items-center gap-3 text-xl font-medium dark:text-gray-100"
           >
-            <i className="hgi hgi-stroke hgi-settings-01" />
+            <i className="hgi hgi-stroke hgi-rounded hgi-menu-01"></i>
             <span>
-              <span className="font-bold text-pink-500">JAFIKA</span> Settings
+              <span className="font-bold text-pink-500">JAFIKA</span> Menu
             </span>
           </h5>
           <button

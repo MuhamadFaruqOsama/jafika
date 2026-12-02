@@ -13,7 +13,9 @@ export const metadata: Metadata = {
   title: "JAFIKA",
   description: "JAFIKA with Next.js 16 and TypeScript",
   icons: {
-    icon: "/favicon.ico",
+    icon: "/img/favicon.ico",
+    shortcut: "/img/favicon.ico",
+    apple: "/img/favicon.ico",
   },
 };
 
