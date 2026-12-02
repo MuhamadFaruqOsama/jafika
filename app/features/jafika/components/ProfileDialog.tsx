@@ -56,12 +56,9 @@ export function ProfileDialog() {
               />
               <div className="flex-1 space-y-2 text-left">
                 <div>
-                  <h3 className="text-base sm:text-lg font-bold text-gray-900 dark:text-gray-100">
-                    Profil Pengembang
-                  </h3>
-                  <div className="font-semibold text-sm text-pink-600 dark:text-pink-400 mt-0.5">
+                  <h3 className="text-base sm:text-lg font-bold text-pink-600 dark:text-pink-400">
                     Alifah Fitria Nugraheni
-                  </div>
+                  </h3>
                 </div>
                 <p className="text-xs sm:text-sm text-gray-700 dark:text-gray-300 leading-relaxed text-justify">
                   Mahasiswa Program Studi Pendidikan Guru Sekolah Dasar (PGSD), Universitas Negeri Semarang. Penulis merupakan pengembang media pembelajaran digital JAFIKA (Jago Faktorisasi dan Kelipatan) yang dikembangkan sebagai media pembelajaran materi KPK dan FPB untuk murid kelas V sekolah dasar. JAFIKA dirancang untuk membantu murid memahami konsep faktorisasi prima, KPK, dan FPB melalui pembelajaran yang interaktif, visual, dan mudah digunakan.
@@ -80,11 +77,11 @@ export function ProfileDialog() {
                 className="w-32 h-40 sm:w-36 sm:h-48 object-cover rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm shrink-0"
               />
               <div className="flex-1 space-y-2 text-left">
-                <h3 className="text-base sm:text-lg font-bold text-gray-900 dark:text-gray-100">
-                  Profil Dosen Pembimbing
+                <h3 className="text-base sm:text-lg font-bold text-pink-600 dark:text-pink-400">
+                  Drs. Yuli Witanto, M.Pd.
                 </h3>
                 <p className="text-xs sm:text-sm text-gray-700 dark:text-gray-300 leading-relaxed text-justify">
-                  Drs. Yuli Witanto, M.Pd. merupakan dosen dan peneliti di Universitas Negeri Semarang (UNNES), Fakultas Ilmu Pendidikan dan Psikologi (FIPP), khususnya pada Program Studi Pendidikan Guru Sekolah Dasar (PGSD). Beliau menjabat sebagai Lektor Kepala dan memiliki bidang fokus pada pendidikan matematika, pembelajaran sekolah dasar, serta pengembangan media pembelajaran. Dalam pengembangan media pembelajaran digital JAFIKA (Jago Faktorisasi dan Kelipatan), beliau berperan sebagai dosen pembimbing yang memberikan arahan dan bimbingan dalam proses pengembangan media pembelajaran untuk materi KPK dan FPB.
+                  Dosen dan peneliti di Universitas Negeri Semarang (UNNES), Fakultas Ilmu Pendidikan dan Psikologi (FIPP), khususnya pada Program Studi Pendidikan Guru Sekolah Dasar (PGSD). Beliau menjabat sebagai Lektor Kepala dan memiliki bidang fokus pada pendidikan matematika, pembelajaran sekolah dasar, serta pengembangan media pembelajaran. Dalam pengembangan media pembelajaran digital JAFIKA (Jago Faktorisasi dan Kelipatan), beliau berperan sebagai dosen pembimbing yang memberikan arahan dan bimbingan dalam proses pengembangan media pembelajaran untuk materi KPK dan FPB.
                 </p>
               </div>
             </div>
